@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The full orthogonal group includes both determinant signs and allows zero entries.",
+      "clause": "orthogonal-domain",
+      "conclusion": "All real orthogonal matrices of order six and all their entry positions constitute the domain of the optimization.",
+      "definitions": "For a real square matrix, its product with its transpose is the identity exactly when it belongs to the orthogonal group.",
+      "dependencies": "Multiplication, transpose and identity have the usual real square matrix meanings in Mathlib.",
+      "hypotheses": "The product condition applies to the existential witness and is the antecedent of the universal bound.",
+      "nonvacuity": "The identity matrix has the required shape and satisfies the product condition.",
+      "quantifiers": "Every feasible matrix has six rows and six columns. The witness and universal clause use the same matrix type.",
+      "scope_and_credit": "The domain specializes the authors’ orthogonal group definition on page seven to order six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The square root of the positive radicand is positive, so the denominator is nonzero.",
+      "clause": "proposed-value",
+      "conclusion": "The threshold in both comparisons equals the exact value conjectured for order six.",
+      "definitions": "The threshold is the reciprocal of the positive square root of five, as in the first sentence on page eight.",
+      "dependencies": "Mathlib supplies the real square root and division used to denote the candidate value.",
+      "hypotheses": "The constant is well defined because five is positive, and it is independent of the matrix and its indices.",
+      "nonvacuity": "The candidate value is positive and the orthogonality condition admits the identity matrix.",
+      "quantifiers": "The same fixed real threshold applies to the existential witness and every matrix in the lower bound.",
+      "scope_and_credit": "Jakob Steininger and Sergey Yurkevich specify this value for order six on page eight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One or more entries may reach the threshold. Entries of either sign are tested by absolute value.",
+      "clause": "attainment",
+      "conclusion": "The witness has maximum at most the candidate value. The universal lower bound applied to this witness gives equality.",
+      "definitions": "An upper bound on every entry in absolute value is an upper bound on their finite maximum, and conversely.",
+      "dependencies": "The conclusion uses the finite maximum characterization and the universal bound applied to the witness.",
+      "hypotheses": "The selected real matrix is square of order six and satisfies orthogonality in the same conjunction.",
+      "nonvacuity": "A matrix with the required shape, orthogonality and entry bounds must actually exist.",
+      "quantifiers": "One feasible matrix must satisfy every absolute entry bound. The same witness serves for all row and column pairs.",
+      "scope_and_credit": "This obligation comes from the minimum equality stated by the two authors. It supplies the upper bound for order six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The comparison includes equality, and any of several tied largest entries can witness it.",
+      "clause": "universal-lower-bound",
+      "conclusion": "Every matrix in the orthogonal group has maximum absolute entry at least the proposed value, giving the global lower bound.",
+      "definitions": "A finite nonempty maximum is at least the threshold exactly when some entry reaches it or exceeds it.",
+      "dependencies": "The equivalence uses the existence of a maximum among the finite collection of absolute entries and the ordinary real order.",
+      "hypotheses": "The implication applies to an arbitrary real square matrix of order six when its product with its transpose equals the identity.",
+      "nonvacuity": "The feasible matrices include the identity, and each matrix has thirty six positions over which to take the maximum.",
+      "quantifiers": "Every feasible matrix must have at least one absolute entry at or above the threshold. The indices may depend on the matrix.",
+      "scope_and_credit": "This is the lower bound implicit in the authors’ order six equality, paired with the attaining witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cb9c116c2f18b1bf1f85c55d4bcf31d0ea338cfb71c2cf3527efe953f40afd2d",
+  "repository": "lean4human/L4H-20261212-001030-76A8-MinimumLargestAbsoluteEntryOfOrderSixOrthogonalMatrices",
+  "reviewer_operation": "site-review-bgMQ-EcUEg8K-_uoiDV26o8Qxu0pZlFoYtiKQWfEZ6Y",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last discussion item on printed page seven defines the minimum of the maximum absolute entry over real orthogonal matrices. The first sentence on printed page eight gives the order six equality. The frozen statement includes the domain, the exact candidate value, a witness for the upper bound, and the lower bound for every feasible matrix. The order seven equality in the same source sentence uses its own independently quantified matrices.",
+  "source_digest": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a",
+  "target_id": "proposition"
+}
