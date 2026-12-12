@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001030-76A8-MinimumLargestAbsoluteEntryOfOrderSixOrthogonalMatrices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $O(6)$ as defined below, Steininger and Yurkevich conjecture that\n$$\nu(6) := \\min_{M\\in O(6)} \\max_{1\\le i,j\\le 6} |M_{ij}| = \\frac{1}{\\sqrt{5}}.\n$$",
+          "title": "The smallest possible largest absolute entry of a real orthogonal matrix of order six",
+          "value": "Determines the sharp uniform lower bound on the largest absolute entry among all real orthogonal matrices of order six, together with attainment."
+        },
+        "zh": {
+          "statement": "对下文定义的 $O(6)$，Steininger 与 Yurkevich 猜想\n$$\nu(6) := \\min_{M\\in O(6)} \\max_{1\\le i,j\\le 6} |M_{ij}| = \\frac{1}{\\sqrt{5}}.\n$$",
+          "title": "六阶实正交矩阵的最小最大元素绝对值",
+          "value": "确定全体六阶实正交矩阵的最大元素绝对值所能共同满足的最优下界，并断言该下界可以达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jakob Steininger",
+          "Sergey Yurkevich"
+        ],
+        "locator": "Section Three, the definition in the paragraph on Hadamard matrices on printed page seven and the order-six conjecture in the opening sentence on printed page eight.",
+        "path": "README.md",
+        "prior_credit": "Jakob Steininger and Sergey Yurkevich jointly state the order-six conjecture in their discussion of Hadamard matrices.",
+        "revision": "6e8f94cd502340d45d2f5f1155e036a5edf55899",
+        "sha256": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a"
+      },
+      "state": "preparing",
+      "target_digest": "7d9dec1fcfa52fc141ccce34e26c9ca4198c94696b9322e0a58595609ea954cb"
+    }
+  }
 }
