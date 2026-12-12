@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $O(6)=\\{M\\in\\mathbb{R}^{6\\times 6}:MM^{\\mathsf T}=I_6\\}$ be the full real orthogonal group of order six, where $I_6$ is the identity matrix. The maximum ranges over all row and column indices of $M$.",
+      "id": "orthogonal-domain",
+      "lean_fragment": "∀ M : Matrix (Fin 6) (Fin 6) ℝ,\n    M * M.transpose = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u(6) := \\min_{M\\in O(6)} \\max_{1\\le i,j\\le 6} |M_{ij}| = \\frac{1}{\\sqrt{5}}.",
+      "id": "proposed-value",
+      "lean_fragment": "let entryBound : ℝ := 1 / Real.sqrt 5",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u(6) := \\min_{M\\in O(6)} \\max_{1\\le i,j\\le 6} |M_{ij}| = \\frac{1}{\\sqrt{5}}.",
+      "id": "attainment",
+      "lean_fragment": "∃ M : Matrix (Fin 6) (Fin 6) ℝ,\n    M * M.transpose = 1 ∧ ∀ i j : Fin 6, |M i j| ≤ entryBound",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "u(6) := \\min_{M\\in O(6)} \\max_{1\\le i,j\\le 6} |M_{ij}| = \\frac{1}{\\sqrt{5}}.",
+      "id": "universal-lower-bound",
+      "lean_fragment": "∀ M : Matrix (Fin 6) (Fin 6) ℝ,\n    M * M.transpose = 1 → ∃ i j : Fin 6, entryBound ≤ |M i j|",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6e8f94cd502340d45d2f5f1155e036a5edf55899",
+  "reading": {
+    "en": {
+      "contribution": "This entry records the conjecture that the smallest possible largest absolute entry of a real orthogonal matrix of order six is the reciprocal of the square root of five. The formal statement requires a matrix attaining the proposed value and a matching lower bound for every such matrix.",
+      "credit": "Jakob Steininger and Sergey Yurkevich jointly state the order six conjecture in the opening sentence of page eight of the first arXiv version of The Nieuwland number of the Octahedron. The definition appears in the discussion of Hadamard matrices on the preceding page.",
+      "motivation": "The authors study how small the largest absolute entry of a real orthogonal matrix can be. Their discussion of Hadamard matrices explains when the general lower bound is attained and then proposes sharper values in specific orders.",
+      "statement": "For $O(6)$ as defined below, Steininger and Yurkevich conjecture that\n$$\nu(6) := \\min_{M\\in O(6)} \\max_{1\\le i,j\\le 6} |M_{ij}| = \\frac{1}{\\sqrt{5}}.\n$$",
+      "title": "The smallest possible largest absolute entry of a real orthogonal matrix of order six"
+    },
+    "zh": {
+      "contribution": "本题记录六阶实正交矩阵的元素绝对值最大值的最小可能值等于五的平方根的倒数这一猜想。形式化命题同时要求一个达到候选值的矩阵，以及对全体此类矩阵成立的下界。",
+      "credit": "Jakob Steininger 与 Sergey Yurkevich 在《The Nieuwland number of the Octahedron》的 arXiv 第一版第八页首句共同提出六阶猜想。定义见前一页关于哈达马矩阵的讨论。",
+      "motivation": "作者考察实正交矩阵的元素绝对值最大值最小能有多小。论文在讨论哈达马矩阵时说明了何时能达到一般下界，继而对几个特定阶数提出更精确的猜想值。",
+      "statement": "对下文定义的 $O(6)$，Steininger 与 Yurkevich 猜想\n$$\nu(6) := \\min_{M\\in O(6)} \\max_{1\\le i,j\\le 6} |M_{ij}| = \\frac{1}{\\sqrt{5}}.\n$$",
+      "title": "六阶实正交矩阵的最小最大元素绝对值"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001030-76A8-MinimumLargestAbsoluteEntryOfOrderSixOrthogonalMatrices",
+  "review_scope": {
+    "boundary_cases": "The inequalities are inclusive, so tied maximal entries, exact equality and zero entries are allowed. The square root in the denominator is positive.",
+    "correspondence": {
+      "conclusion": "The minimum is the reciprocal of the square root of five and is attained by a feasible matrix.",
+      "correspondence": "The existence clause bounds every absolute entry of its witness from above. The universal clause requires an entry reaching or exceeding the proposed value in each feasible matrix. Together the clauses make the proposed value the attained minimum.",
+      "definitions": "A feasible matrix is a real square matrix of order six whose product with its transpose is the identity. The objective is the maximum of the absolute values of its thirty six entries.",
+      "hypotheses": "Orthogonality is the only restriction on the real matrices of the specified size. Each entry is indexed by one of the six rows and one of the six columns.",
+      "reviewer": "site-review-bgMQ-EcUEg8K-_uoiDV26o8Qxu0pZlFoYtiKQWfEZ6Y",
+      "scope": "The frozen statement covers the order six equality that Jakob Steininger and Sergey Yurkevich state directly. Each other order has its own comparison of feasible matrices.",
+      "source_statement": "Page seven defines the minimum of the largest absolute entry over the orthogonal group. The opening sentence on page eight gives the conjectured value for order six."
+    },
+    "dependencies": "The target imports Mathlib for real arithmetic, square roots, absolute values and finite matrix operations. The target assumes no specialized estimate or prior result.",
+    "domains": "Both matrix indices range over a six element type. Matrix entries and the proposed bound are real. The product condition includes both possible determinant signs.",
+    "nonvacuity": "The identity is a feasible matrix. Every feasible matrix has thirty six entries, so an entry always realizes its largest absolute value.",
+    "preparer": "site-publication-6e8f94cd502340d45d2f5f1155e036a5edf55899",
+    "reviewer": "site-review-bgMQ-EcUEg8K-_uoiDV26o8Qxu0pZlFoYtiKQWfEZ6Y",
+    "source_sha256": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a",
+    "target_digest": "7d9dec1fcfa52fc141ccce34e26c9ca4198c94696b9322e0a58595609ea954cb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jakob Steininger",
+      "Sergey Yurkevich"
+    ],
+    "locator": "Section Three, the definition in the paragraph on Hadamard matrices on printed page seven and the order-six conjecture in the opening sentence on printed page eight.",
+    "path": "README.md",
+    "prior_credit": "Jakob Steininger and Sergey Yurkevich jointly state the order-six conjecture in their discussion of Hadamard matrices.",
+    "revision": "6e8f94cd502340d45d2f5f1155e036a5edf55899",
+    "sha256": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a"
+  },
+  "source_digest": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a",
+  "sources": {
+    "README.md": {
+      "sha256": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let entryBound : ℝ := 1 / Real.sqrt 5\n  (∃ M : Matrix (Fin 6) (Fin 6) ℝ,\n    M * M.transpose = 1 ∧ ∀ i j : Fin 6, |M i j| ≤ entryBound) ∧\n  (∀ M : Matrix (Fin 6) (Fin 6) ℝ,\n    M * M.transpose = 1 → ∃ i j : Fin 6, entryBound ≤ |M i j|)\n",
+    "state": "preparing",
+    "target_digest": "7d9dec1fcfa52fc141ccce34e26c9ca4198c94696b9322e0a58595609ea954cb"
+  },
+  "target_id": "proposition"
+}

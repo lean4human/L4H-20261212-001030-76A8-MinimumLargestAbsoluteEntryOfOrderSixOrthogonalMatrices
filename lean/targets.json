@@ -24,6 +24,30 @@
           "value": "确定全体六阶实正交矩阵的最大元素绝对值所能共同满足的最优下界，并断言该下界可以达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The inequalities are inclusive, so tied maximal entries, exact equality and zero entries are allowed. The square root in the denominator is positive.",
+        "correspondence": {
+          "conclusion": "The minimum is the reciprocal of the square root of five and is attained by a feasible matrix.",
+          "correspondence": "The existence clause bounds every absolute entry of its witness from above. The universal clause requires an entry reaching or exceeding the proposed value in each feasible matrix. Together the clauses make the proposed value the attained minimum.",
+          "definitions": "A feasible matrix is a real square matrix of order six whose product with its transpose is the identity. The objective is the maximum of the absolute values of its thirty six entries.",
+          "hypotheses": "Orthogonality is the only restriction on the real matrices of the specified size. Each entry is indexed by one of the six rows and one of the six columns.",
+          "reviewer": "site-review-bgMQ-EcUEg8K-_uoiDV26o8Qxu0pZlFoYtiKQWfEZ6Y",
+          "scope": "The frozen statement covers the order six equality that Jakob Steininger and Sergey Yurkevich state directly. Each other order has its own comparison of feasible matrices.",
+          "source_statement": "Page seven defines the minimum of the largest absolute entry over the orthogonal group. The opening sentence on page eight gives the conjectured value for order six."
+        },
+        "dependencies": "The target imports Mathlib for real arithmetic, square roots, absolute values and finite matrix operations. The target assumes no specialized estimate or prior result.",
+        "domains": "Both matrix indices range over a six element type. Matrix entries and the proposed bound are real. The product condition includes both possible determinant signs.",
+        "evidence": {
+          "audit_sha256": "509d03c0cbcbcc0f01ac9c99d5d3237c4b9405ff3fbb5003fc1937864f18421a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cb9c116c2f18b1bf1f85c55d4bcf31d0ea338cfb71c2cf3527efe953f40afd2d"
+        },
+        "nonvacuity": "The identity is a feasible matrix. Every feasible matrix has thirty six entries, so an entry always realizes its largest absolute value.",
+        "preparer": "site-publication-6e8f94cd502340d45d2f5f1155e036a5edf55899",
+        "reviewer": "site-review-bgMQ-EcUEg8K-_uoiDV26o8Qxu0pZlFoYtiKQWfEZ6Y",
+        "source_sha256": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a",
+        "target_digest": "7d9dec1fcfa52fc141ccce34e26c9ca4198c94696b9322e0a58595609ea954cb"
+      },
       "source": {
         "authors": [
           "Jakob Steininger",
@@ -35,7 +59,7 @@
         "revision": "6e8f94cd502340d45d2f5f1155e036a5edf55899",
         "sha256": "c8cccb7f64f2642a9cb34bb2b7ed06794e314e2b8f27e0c86512c07a9ad21b6a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d9dec1fcfa52fc141ccce34e26c9ca4198c94696b9322e0a58595609ea954cb"
     }
   }
